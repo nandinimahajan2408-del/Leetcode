@@ -7,9 +7,10 @@ public:
        queue<pair<int,int>>q;
        q.push({sr,sc});
        int color1=image[sr][sc];
-       vector<vector<int>>change(n,vector<int>(m,0));
-       change[sr][sc]=1;
+       //vector<vector<int>>change(n,vector<int>(m,0));
+       //[sr][sc]=1;
        vector<vector<int>>visited(n,vector<int>(m,0));
+       visited[sr][sc]=1;
        vector<int>delrow={-1,0,1,0};
        vector<int>delcol={0,1,0,-1};
 
@@ -22,7 +23,6 @@ public:
             int row=r+delrow[i];
             int col=c+delcol[i];
             if(row>=0&&row<n&&col>=0&&col<m&&image[row][col]==color1&&visited[row][col]==0){
-                change[row][col]=1;
                 q.push({row,col});
                 visited[row][col]=1;
             }
@@ -31,7 +31,7 @@ public:
 
        for(int i=0;i<n;i++){
         for(int j=0;j<m;j++){
-            if(change[i][j]==1){
+            if(visited[i][j]==1&&image[i][j]==color1){
                 image[i][j]=color;
             }
         }
