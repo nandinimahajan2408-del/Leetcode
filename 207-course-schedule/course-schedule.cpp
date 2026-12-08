@@ -1,38 +1,33 @@
-class Solution {
-bool dfs(int node,vector<int>& visited, vector<vector<int>>& adj) {
-        visited[node] = 1;
+class Solution {//if cycle is present return false;
 
-        // Explore every adjacent vertex.
-        for (int neighbor : adj[node]) {
-            if (visited[neighbor]==1) {
-                return true;
+bool dfs(int node,vector<vector<int>>&adj,vector<int>&visited){
+    visited[node]=1;
+
+    for(auto it:adj[node]){
+        if(visited[it]==1) return true;
+
+        if(visited[it]==0){
+            if(dfs(it,adj,visited)){
+            return true;
             }
-            if (visited[neighbor]==0) {
-                if (dfs(neighbor, visited, adj)) {
-                    return true;
-                }
-            } 
         }
-
-        visited[node]=2;
-        // No cycle found through current DFS path.
-        return false;
     }
+    visited[node]=2;
+    return false;
+}
 public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         vector<vector<int>>adj(numCourses);
 
-        for(auto it:prerequisites){
-            adj[it[1]].push_back(it[0]);
-        }    
-        vector<int> visited(numCourses, 0);
+        for(int i=0;i<prerequisites.size();i++){
+            adj[prerequisites[i][1]].push_back(prerequisites[i][0]);
+        }
 
-        // Start DFS from every component.
-        for (int node = 0; node < numCourses; node++) {
-            if (visited[node]==0) {
-                if (dfs(node, visited, adj)) {
-                    return false;
-                }
+        vector<int>visited(numCourses,0);
+
+        for(int i=0;i<numCourses;i++){
+            if(visited[i]==0){
+                if(dfs(i,adj,visited)==true) return false;
             }
         }
         return true;
